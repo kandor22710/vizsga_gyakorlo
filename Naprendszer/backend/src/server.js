@@ -32,3 +32,54 @@ const PORT = 3000;
 app.listen(PORT, () => {
     console.log(`Szerver fut: http://localhost:${PORT}`);
 });
+
+//Apik
+
+
+app.get('/api/bolygok', (req, res) => {
+
+    const sql = `
+        SELECT *
+        FROM bolygok b
+        INNER JOIN bolygo_tipusok bt
+        ON b.tipus_id = bt.tipus_id
+    `;
+
+    db.query(sql, (err, eredmeny) => {
+
+        if (err) {
+            return res.status(500).json({
+                uzenet: 'Adatbázis lekérdezési hiba!'
+            });
+        }
+
+        res.status(200).json(eredmeny);
+
+    });
+
+});
+
+
+
+app.get('/api/bolygok', (req, res) => {
+
+    const sql = `
+        SELECT *
+        FROM bolygok b
+        INNER JOIN bolygo_tipusok bt
+        ON b.tipus_id = bt.tipus_id
+    `;
+
+    db.query(sql, (err, eredmeny) => {
+
+        if (err) {
+            return res.status(500).json({
+                uzenet: 'Adatbázis lekérdezési hiba!'
+            });
+        }
+
+        res.status(200).json(eredmeny);
+
+    });
+
+});
