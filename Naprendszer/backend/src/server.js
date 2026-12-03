@@ -60,14 +60,96 @@ app.get('/api/bolygok', (req, res) => {
 });
 
 
+app.delete('/api/torles', (req, res) => {
 
-app.get('/api/bolygok', (req, res) => {
+    const id = req.body.id;
+
+    const sql = `
+        DELETE FROM bolygok
+        WHERE bolygo_id = ?
+    `;
+
+    db.query(sql, [id], (err, eredmeny) => {
+
+        if (err) {
+            return res.status(500).json({
+                uzenet: 'Adatbázis hiba!'
+            });
+        }
+
+        if (eredmeny.affectedRows === 0) {
+            return res.status(404).json({
+                uzenet: 'Nincs ilyen bolygó!'
+            });
+        }
+
+        res.status(200).json({
+            uzenet: 'Sikeres törlés!'
+        });
+
+    });
+
+});
+
+app.post('/api/ujbolygo', (req, res) => {
+
+    const {
+        neve,
+        tipus_id,
+        tomeg,
+        egyenlitori_sugar,
+        holdak_szama,
+        nap_tavolsag,
+        leiras
+    } = req.body;
+
+    if (!neve || !tipus_id || tomeg == null ||
+        egyenlitori_sugar == null || holdak_szama == null ||
+        nap_tavolsag == null || !leiras) {
+
+        return res.status(400).json({
+            uzenet: 'A név megadása kötelező'
+        });
+
+    }
+
+    const sql = `
+        INSERT INTO bolygok
+        (neve, tipus_id, tomeg, egyenlitori_sugar,
+        holdak_szama, nap_tavolsag, fold_tavolsag, leiras, url)
+        VALUES (?, ?, ?, ?, ?, ?, NULL, ?, '')
+    `;
+
+    db.query(sql, [
+        neve,
+        tipus_id,
+        tomeg,
+        egyenlitori_sugar,
+        holdak_szama,
+        nap_tavolsag,
+        leiras
+    ], (err, eredmeny) => {
+
+        if (err) {
+            return res.status(500).json({
+                uzenet: 'Adatbázis hiba!'
+            });
+        }
+
+        res.status(201).json({
+            uzenet: 'Sikeres bolygó hozzáadás!',
+            id: eredmeny.insertId
+        });
+
+    });
+
+});
+
+app.get('/api/tipusok', (req, res) => {
 
     const sql = `
         SELECT *
-        FROM bolygok b
-        INNER JOIN bolygo_tipusok bt
-        ON b.tipus_id = bt.tipus_id
+        FROM bolygo_tipusok
     `;
 
     db.query(sql, (err, eredmeny) => {
