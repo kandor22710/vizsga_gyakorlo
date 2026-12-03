@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Új égitest rögzítése</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg">
+    <div class="container">
+
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html">Kezdőoldal</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="bolygok.html">Égitestek</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link active" href="hozzaadas.html">Új égitest feltöltése</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="bolygotorles.html">Égitest törlése</a>
+                </li>
+            </ul>
+        </div>
+
+    </div>
+</nav>
+
+<main class="container page-container">
+
+    <h1>Új égitest rögzítése</h1>
+
+    <form id="bolygoForm" class="form-card">
+
+        <div class="mb-3">
+            <label for="neve" class="form-label">Égitest neve</label>
+            <input type="text" class="form-control" id="neve" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="tipus_id" class="form-label">Égitest típusa</label>
+            <select class="form-select" id="tipus_id" required>
+                <option value="">Válasszon típust!</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label for="tomeg" class="form-label">Tömeg</label>
+            <input type="number" step="any" class="form-control" id="tomeg" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="egyenlitori_sugar" class="form-label">Egyenlítői sugár</label>
+            <input type="number" step="any" class="form-control" id="egyenlitori_sugar" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="holdak_szama" class="form-label">Holdak száma</label>
+            <input type="number" min="0" class="form-control" id="holdak_szama" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="nap_tavolsag" class="form-label">Távolság a Naptól</label>
+            <input type="number" step="any" class="form-control" id="nap_tavolsag" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="fold_tavolsag" class="form-label">Távolság a Földtől</label>
+            <input type="number" step="any" class="form-control" id="fold_tavolsag">
+        </div>
+
+        <div class="mb-3">
+            <label for="leiras" class="form-label">Leírás</label>
+            <textarea class="form-control" id="leiras" rows="3" required></textarea>
+        </div>
+
+        <div class="mb-3">
+            <label for="url" class="form-label">
+                A bolygóról készült fénykép linkje
+            </label>
+            <input type="url" class="form-control" id="url" required>
+        </div>
+
+        <button type="submit" class="btn btn-secondary">
+            Feltöltés
+        </button>
+
+        <div id="uzenet" class="message"></div>
+
+    </form>
+
+</main>
+
+<script src="script.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
