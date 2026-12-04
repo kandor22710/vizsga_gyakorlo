@@ -4,8 +4,10 @@ function Home() {
   const navigate = useNavigate();
 
   return (
-    <div>
+    <div className="home">
       <h1>A naprendszer bolygói</h1>
+
+      <div className="home_button">
 
       <button onClick={() => navigate("/bolygotorles")}>
         Égitest törlése
@@ -14,6 +16,8 @@ function Home() {
       <button onClick={() => navigate("/hozzaadas")}>
         Új égitest rögzítése
       </button>
+      
+      </div>
     </div>
   );
 }

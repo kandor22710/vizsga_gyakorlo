@@ -1,4 +1,32 @@
+/*ez a navbar*/
+
 .nav-link.active {
     color: rgb(100, 100, 160) !important;
     font-weight: bold;
 }
+
+/*ez a fooldal*/
+
+.home{
+    background-image: url("/img/naprendszer.png");
+    background-size: cover;
+    background-position: center;
+    min-height: calc(100vh - 60px);
+    display: flex;
+    flex-direction: column;
+}
+
+.home h1 {
+    color: white;
+    background-color: rgba(0, 0, 0, 0.35);
+    padding: 30px;
+    text-shadow: 2px 2px 4px black;
+}
+
+.home_button{
+    margin-top: auto;
+    display: flex;
+    padding:  100px 200px;
+    justify-content: space-between;
+}
+
