@@ -30,8 +30,20 @@ const addZenekar = (req, res) => {
         res.status(201).json({ id: result.insertId });
     });
 };
+const getStilusok = (req, res) => {
+    const sql = 'SELECT * FROM stilusok';
+
+    db.query(sql, (err, result) => {
+        if (err) {
+            return res.status(500).send(err);
+        }
+
+        res.status(200).json(result);
+    });
+};
 
 module.exports = {
     getZenekarok,
-    addZenekar
+    addZenekar,
+    getStilusok
 };
